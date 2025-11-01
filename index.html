@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAG Chatbot</title>
+</head>
+<body>
+    <h1>RAG Chatbot</h1>
+    <form id="askForm">
+        <input type="file" name="file" accept=".pdf,.txt" required><br><br>
+        <input type="text" name="question" placeholder="Ask a question..." required><br><br>
+        <button type="submit">Ask</button>
+    </form>
+    <h2>Answer:</h2>
+    <div id="response"></div>
+
+    <script>
+        document.getElementById("askForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+
+            const res = await fetch("/ask", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json();
+            document.getElementById("response").textContent = data.answer || data.error;
+        });
+    </script>
+</body>
+</html>

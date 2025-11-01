@@ -1,0 +1,3 @@
+pip install tf-keras
+pip uninstall keras tensorflow tf-nightly -y
+pip install --upgrade torch transformers sentence-transformers

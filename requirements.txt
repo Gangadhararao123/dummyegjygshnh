@@ -1,0 +1,9 @@
+Flask
+Flask-Cors
+PyMuPDF
+langchain
+langchain-community
+langchain-huggingface
+faiss-cpu
+sentence-transformers
+openai
